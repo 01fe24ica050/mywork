@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favourite Friend ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg,#4361ee,#7209b7,#f72585,#ff8fab);
+    background-size: 300% 300%;
+    animation: bgMove 10s ease infinite;
+    color: white;
+    text-align: center;
+}
+
+@keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+    backdrop-filter: blur(5px);
+}
+
+.hidden {
+    display: none;
+}
+
+.card {
+    background: rgba(15,15,70,0.65);
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 25px;
+    box-shadow: 0 0 35px rgba(255,255,255,0.3);
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+h1 {
+    font-size: 36px;
+    text-shadow: 0 0 15px #ffb3c6;
+}
+
+h2 {
+    font-size: 27px;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+button {
+    padding: 14px 25px;
+    border: 2px solid white;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#4361ee,#f72585);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px #9d4edd;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #7209b7;
+}
+
+input {
+    padding: 14px;
+    border-radius: 15px;
+    border: 2px solid #cdb4db;
+    font-size: 17px;
+    width: 90%;
+    max-width: 350px;
+    margin: 15px;
+    text-align: center;
+    outline: none;
+}
+
+.emoji {
+    font-size: 55px;
+    animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.2);}
+}
+
+/* MUSIC */
+.music-icon {
+    font-size: 75px;
+    animation: rotate 5s linear infinite;
+}
+
+@keyframes rotate {
+    to {transform: rotate(360deg);}
+}
+
+/* GALLERY */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.photo-box {
+    background: rgba(255,255,255,0.15);
+    padding: 10px;
+    border-radius: 18px;
+    box-shadow: 0 0 15px #cdb4db;
+    transition: 0.4s;
+}
+
+.photo-box:hover {
+    transform: translateY(-8px) rotate(-1deg);
+}
+
+.photo-box img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.photo-box h3 {
+    font-size: 16px;
+    margin: 12px 0 5px;
+}
+
+/* LETTER */
+.letter {
+    background: #f0e6ff;
+    color: #4a148c;
+    padding: 25px;
+    border-radius: 20px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 15px auto;
+    box-shadow: 0 0 25px #cdb4db;
+}
+
+#text {
+    min-height: 90px;
+}
+
+/* GIF */
+.gif-image {
+    width: 280px;
+    max-width: 90%;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #cdb4db;
+}
+
+/* HEARTS */
+.heart {
+    position: fixed;
+    top: -30px;
+    animation: fall 6s linear forwards;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10vh) rotate(0deg);opacity: 1;}
+    100% {transform: translateY(110vh) rotate(360deg);opacity: 0;}
+}
+
+/* FIREWORKS */
+.sparkle {
+    position: fixed;
+    font-size: 30px;
+    animation: sparkle 1s ease-out forwards;
+    pointer-events: none;
+    z-index: 20;
+}
+
+@keyframes sparkle {
+    0% {transform: scale(0);opacity: 1;}
+    100% {transform: scale(3);opacity: 0;}
+}
+
+h1,h2,h3 {
+    overflow-wrap: break-word;
+}
+
+@media(max-width:650px) {
+    h1 {font-size: 29px;}
+    h2 {font-size: 23px;}
+    p {font-size: 17px;}
+    .gallery-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+    .photo-box img {height: 160px;}
+    .card {padding: 18px;}
+}
+
+@media(max-width:380px) {
+    .gallery-grid {grid-template-columns: 1fr;}
+    .photo-box img {height: 230px;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<!-- PAGE 1: PASSWORD -->
+<div id="lock" class="screen">
+    <div class="card">
+
+        <div class="emoji">🎁</div>
+
+        <h1>Hey, My Favourite Boy! ❤️</h1>
+
+        <h2>I Have A Little Surprise For You!</h2>
+
+        <p>
+            This little surprise is specially made
+            for someone who makes my life more
+            beautiful. 🥹
+        </p>
+
+        <input id="pass" type="password"
+        placeholder="Enter Secret Password">
+
+        <br>
+
+        <button onclick="unlock()">Open Your Surprise ❤️</button>
+
+        <p id="error"></p>
+
+    </div>
+</div>
+
+<!-- PAGE 2: MUSIC -->
+<div id="musicPage" class="screen hidden">
+    <div class="card">
+
+        <div class="music-icon">🎵</div>
+
+        <h1>A Song For My Favourite Friend! ❤️</h1>
+
+        <p>
+            Every song has a story, but this one
+            reminds me of the beautiful friendship
+            we share. 🎶🫂
+        </p>
+
+        <button id="playButton" onclick="playMusic()">
+            ▶ Play Our Song ❤️
+        </button>
+
+        <br>
+
+        <button onclick="show('continuePage')">
+            Next ❤️
+        </button>
+
+    </div>
+</div>
+
+<!-- PAGE 3: SPECIAL MESSAGE -->
+<div id="continuePage" class="screen hidden">
+    <div class="card">
+
+        <div class="emoji">🫂</div>
+
+        <h1>Something You Should Know... 💙</h1>
+
+        <p>
+            Some people enter our lives unexpectedly
+            and become a part we never want to lose.
+        </p>
+
+        <p>
+            You started as a friend, but became
+            someone truly irreplaceable.
+            I'm lucky to have a friend like you! ❤️
+        </p>
+
+        <button onclick="show('photo')">
+            Continue to Memories 💕
+        </button>
+
+    </div>
+</div>
+
+<!-- PAGE 4: PHOTO GALLERY -->
+<div id="photo" class="screen hidden">
+    <div class="card">
+
+        <h1>Our Beautiful  Memories 📸</h1>
+
+        <p>
+            Five pictures, countless memories,
+            and one bondI'll always treasure. 🥹
+        </p>
+
+        <div class="gallery-grid">
+
+            <div class="photo-box">
+                <img src="photo.jpg" alt="Our first memory">
+                <h3>Our First Memory ❤️</h3>
+            </div>
+
+            <div class="photo-box">
+                <img src="photo2.jpg" alt="Our second memory">
+                <h3>My Favourite Moment 💕</h3>
+            </div>
+
+            <div class="photo-box">
+                <img src="photo3.jpg" alt="Our third memory">
+                <h3>Crazy Together 😂</h3>
+            </div>
+
+            <div class="photo-box">
+                <img src="photo4.jpg" alt="Our fourth memory">
+                <h3>My Favourite 🫂</h3>
+            </div>
+
+            <div class="photo-box">
+                <img src="photo5.jpg" alt="Our fifth memory">
+                <h3>Forever you &me ❤️</h3>
+            </div>
+
+        </div>
+
+        <button onclick="next1()">Read My Message 💌</button>
+
+    </div>
+</div>
+
+<!-- PAGE 5: FRIENDSHIP LETTER -->
+<div id="letter" class="screen hidden">
+    <div class="card">
+
+        <h1>A Message From My Heart 💌</h1>
+
+        <div class="letter">
+
+            <h2>Dear ❤️</h2>
+
+            <h3 id="text"></h3>
+
+            <p>
+                Thank you for all the smiles, silly talks,
+                unforgettable moments and memories.
+            </p>
+
+            <p>
+                I may not say it every day,
+                but your friendship means a lot to me.
+                Never change, and always keep smiling! 😊
+            </p>
+
+            <h3>uummmmmaaaaaaaaaa 🫂</h3>
+
+        </div>
+
+        <button onclick="next2()">Next Surprise 🥰</button>
+
+    </div>
+</div>
+
+<!-- PAGE 6: GIF -->
+<div id="gif" class="screen hidden">
+    <div class="card">
+
+        <h1>A Big lovely Hug For You! 🫂</h1>
+
+        <img src="love.gif" alt="Friendship GIF" class="gif-image">
+
+        <p>
+            No matter how far we go,
+            you'll always be one of my favourite people. ❤️
+        </p>
+
+        <button onclick="next3()">One Last Surprise 🎉</button>
+
+    </div>
+</div>
+
+<!-- PAGE 7: FRIENDSHIP QUESTION -->
+<div id="proposal" class="screen hidden">
+    <div class="card">
+
+        <div class="emoji">🥹</div>
+
+        <h1>One Little Question...</h1>
+
+        <h2>Will You Be My Forever? ❤️</h2>
+
+        <p>
+            More laughs, more memories,
+            more crazy moments and a love
+            that never ends! 🫂
+        </p>
+
+        <button onclick="end()">YES, FOREVER! ❤️</button>
+
+        <button id="noButton" onclick="moveNo()">NO 🙈</button>
+
+    </div>
+</div>
+
+<!-- PAGE 8: FINAL -->
+<div id="end" class="screen hidden">
+    <div class="card">
+
+        <div class="emoji">❤️</div>
+
+        <h1>Forever My Favourite Human!</h1>
+
+        <h2>I'm Lucky To Have You! 🥹</h2>
+
+        <p>
+            You're not just a my boy;
+            you're one of those rare people who
+            make life a little more beautiful
+            just by being in it.
+        </p>
+
+        <h1>uummmaaaaaa 🫂</h1>
+
+        <h2>THANK YOU FOR BEING YOU! 💙</h2>
+
+    </div>
+</div>
+
+<script>
+
+// SECRET PASSWORD
+let password = "bemine";
+
+// PASSWORD UNLOCK
+function unlock() {
+
+    let entered = document.getElementById("pass").value;
+
+    if (entered === password) {
+        document.getElementById("error").innerText = "";
+        show("musicPage");
+    } else {
+        document.getElementById("error").innerText =
+        "Oops! Wrong password. Try again! 💙";
+    }
+}
+
+// SHOW SCREEN
+function show(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+
+    window.scrollTo(0,0);
+}
+
+// PLAY MUSIC
+function playMusic() {
+
+    let music = document.getElementById("music");
+    let button = document.getElementById("playButton");
+
+    music.play().then(() => {
+        button.innerText = "🎵 Our Song Is Playing ❤️";
+    }).catch(() => {
+        button.innerText = "Tap Again To Play 🎵";
+    });
+}
+
+// GALLERY TO LETTER
+function next1() {
+    show("letter");
+    typeText();
+}
+
+// TYPING MESSAGE
+let msg =
+"You started as a friend, but became someone I never want to lose. I'm truly lucky to have you in my life! ❤️";
+
+let i = 0;
+let typingTimer;
+
+function typeText() {
+
+    let t = document.getElementById("text");
+
+    clearInterval(typingTimer);
+
+    t.innerHTML = "";
+    i = 0;
+
+    typingTimer = setInterval(() => {
+
+        t.innerHTML += msg[i];
+        i++;
+
+        if (i >= msg.length) {
+            clearInterval(typingTimer);
+        }
+
+    }, 55);
+}
+
+// NEXT SCREENS
+function next2() {
+    show("gif");
+}
+
+function next3() {
+    show("proposal");
+}
+
+// PLAYFUL NO BUTTON
+function moveNo() {
+
+    let button = document.getElementById("noButton");
+
+    button.style.position = "relative";
+    button.style.left = (Math.random() * 160 - 80) + "px";
+    button.style.top = (Math.random() * 100 - 50) + "px";
+
+}
+
+// FINAL SCREEN
+function end() {
+    show("end");
+    fireworks();
+}
+
+// FALLING HEARTS
+setInterval(() => {
+
+    let h = document.createElement("div");
+
+    h.className = "heart";
+
+    h.innerHTML = ["💙","💖","💕","❤️","🫂"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    h.style.left = Math.random() * 100 + "vw";
+
+    h.style.fontSize =
+        (20 + Math.random() * 25) + "px";
+
+    document.body.appendChild(h);
+
+    setTimeout(() => {
+        h.remove();
+    }, 6000);
+
+}, 450);
+
+// FIREWORKS
+let fireworksTimer;
+
+function fireworks() {
+
+    if (fireworksTimer) return;
+
+    fireworksTimer = setInterval(() => {
+
+        let f = document.createElement("div");
+
+        f.className = "sparkle";
+
+        f.innerHTML = ["✨","💙","🎉","🌟"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 100 + "vh";
+
+        document.body.appendChild(f);
+
+        setTimeout(() => {
+            f.remove();
+        }, 1000);
+
+    }, 200);
+
+}
+
+</script>
+
+</body>
+</html>
